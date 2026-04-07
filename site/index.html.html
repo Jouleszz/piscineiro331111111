@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaClean — Piscineiro Profissional</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --azul: #0a6eb4;
+    --azul-escuro: #064a7c;
+    --azul-claro: #e8f4fd;
+    --ciano: #00b4d8;
+    --agua: #90e0ef;
+    --branco: #ffffff;
+    --cinza-claro: #f4f8fb;
+    --cinza-texto: #444;
+    --radius: 14px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--cinza-texto);
+    background: var(--branco);
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(6, 74, 124, 0.96);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 68px;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--agua);
+    letter-spacing: 2px;
+    text-decoration: none;
+  }
+  .nav-logo span { color: #fff; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.82);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--agua); }
+  .nav-cta {
+    background: var(--ciano);
+    color: #fff !important;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--agua) !important; color: var(--azul-escuro) !important; }
+
+  /* ---- HERO ---- */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #064a7c 0%, #0a6eb4 45%, #00b4d8 100%);
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 5% 60px;
+  }
+  .hero-bg-circles {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .circle {
+    position: absolute; border-radius: 50%;
+    background: rgba(144, 224, 239, 0.08);
+  }
+  .c1 { width: 600px; height: 600px; top: -100px; right: -150px; }
+  .c2 { width: 400px; height: 400px; bottom: -100px; left: -80px; background: rgba(255,255,255,0.05); }
+  .c3 { width: 200px; height: 200px; top: 30%; right: 20%; }
+  .hero-content { max-width: 600px; z-index: 2; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: var(--agua);
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 50px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(144,224,239,0.3);
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 88px);
+    line-height: 0.95;
+    color: #fff;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+  }
+  .hero-title .highlight { color: var(--agua); }
+  .hero-desc {
+    color: rgba(255,255,255,0.85);
+    font-size: 17px; line-height: 1.7;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #25D366;
+    color: #fff; font-weight: 600; font-size: 15px;
+    padding: 14px 28px; border-radius: 50px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12);
+    color: #fff; font-weight: 500; font-size: 15px;
+    padding: 14px 28px; border-radius: 50px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.22); }
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 48px;
+    flex-wrap: wrap;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px; color: var(--agua);
+    line-height: 1;
+  }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+
+  /* ---- WAVES ---- */
+  .wave-divider { display: block; width: 100%; overflow: hidden; line-height: 0; }
+  .wave-divider svg { display: block; }
+
+  /* ---- SECTION COMMONS ---- */
+  section { padding: 80px 5%; }
+  .section-tag {
+    font-size: 12px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--ciano);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 54px);
+    color: var(--azul-escuro);
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+  .section-desc { color: #666; font-size: 16px; line-height: 1.7; max-width: 560px; }
+  .section-header { margin-bottom: 52px; }
+
+  /* ---- SERVIÇOS ---- */
+  #servicos { background: var(--cinza-claro); }
+  .servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .servico-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    border: 1px solid rgba(10,110,180,0.1);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .servico-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--azul), var(--ciano));
+  }
+  .servico-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(10,110,180,0.14); }
+  .servico-icon {
+    width: 56px; height: 56px;
+    background: var(--azul-claro);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    font-size: 26px;
+  }
+  .servico-card h3 { font-size: 18px; font-weight: 600; color: var(--azul-escuro); margin-bottom: 10px; }
+  .servico-card p { font-size: 14px; line-height: 1.65; color: #777; }
+
+  /* ---- POR QUÊ NÓS ---- */
+  #porque {
+    background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul) 100%);
+    color: #fff;
+  }
+  #porque .section-title { color: #fff; }
+  #porque .section-desc { color: rgba(255,255,255,0.75); }
+  #porque .section-tag { color: var(--agua); }
+  .porque-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .porque-item {
+    background: rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    border: 1px solid rgba(255,255,255,0.12);
+    text-align: center;
+    transition: background 0.2s;
+  }
+  .porque-item:hover { background: rgba(255,255,255,0.14); }
+  .porque-item .icon { font-size: 36px; margin-bottom: 14px; display: block; }
+  .porque-item h4 { font-size: 16px; font-weight: 600; color: var(--agua); margin-bottom: 8px; }
+  .porque-item p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+  /* ---- COMO FUNCIONA ---- */
+  #como { background: #fff; }
+  .steps { display: flex; flex-direction: column; gap: 0; max-width: 700px; }
+  .step {
+    display: flex; gap: 24px; align-items: flex-start;
+    padding: 0 0 40px 0;
+    position: relative;
+  }
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 24px; top: 52px; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--ciano), rgba(10,110,180,0.1));
+  }
+  .step-num {
+    width: 48px; height: 48px; min-width: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul), var(--ciano));
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .step-body h4 { font-size: 17px; font-weight: 600; color: var(--azul-escuro); margin-bottom: 6px; }
+  .step-body p { font-size: 14px; color: #777; line-height: 1.65; }
+
+  /* ---- DEPOIMENTOS ---- */
+  #depoimentos { background: var(--cinza-claro); }
+  .depo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .depo-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 28px;
+    border: 1px solid rgba(10,110,180,0.08);
+  }
+  .stars { color: #f4b942; font-size: 16px; margin-bottom: 14px; letter-spacing: 2px; }
+  .depo-card p { font-size: 15px; line-height: 1.7; color: #555; font-style: italic; margin-bottom: 20px; }
+  .depo-autor { display: flex; align-items: center; gap: 12px; }
+  .depo-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul), var(--ciano));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 15px;
+  }
+  .depo-nome { font-weight: 600; font-size: 14px; color: var(--azul-escuro); }
+  .depo-local { font-size: 12px; color: #999; }
+
+  /* ---- CTA FINAL ---- */
+  #contato {
+    background: linear-gradient(135deg, #025a9a 0%, #00b4d8 100%);
+    text-align: center;
+    padding: 90px 5%;
+  }
+  #contato .section-tag { color: var(--agua); }
+  #contato .section-title { color: #fff; margin: 0 auto 16px; }
+  #contato .section-desc { color: rgba(255,255,255,0.82); margin: 0 auto 36px; max-width: 500px; text-align: center; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-whatsapp {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25D366; color: #fff;
+    font-size: 16px; font-weight: 700;
+    padding: 16px 36px; border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 6px 28px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-whatsapp:hover { transform: translateY(-3px); box-shadow: 0 10px 36px rgba(37,211,102,0.55); }
+  .btn-tel {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.15); color: #fff;
+    font-size: 16px; font-weight: 600;
+    padding: 16px 36px; border-radius: 50px;
+    text-decoration: none;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    transition: background 0.2s;
+  }
+  .btn-tel:hover { background: rgba(255,255,255,0.25); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: #032a4a;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 32px 5%;
+    font-size: 13px;
+  }
+  footer strong { color: var(--agua); }
+  footer a { color: var(--ciano); text-decoration: none; }
+
+  /* ---- WHATSAPP FLOAT ---- */
+  .wpp-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 60px; height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+    text-decoration: none;
+    animation: pulse 2.5s infinite;
+  }
+  .wpp-float svg { width: 30px; height: 30px; fill: #fff; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 6px 32px rgba(37,211,102,0.8); }
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    #hero { padding: 100px 6% 60px; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>Aqua</span>Clean</a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#porque">Por que nós</a></li>
+    <li><a href="#como">Como funciona</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="https://wa.me/5519988496807?text=Olá!%20Quero%20um%20orçamento%20para%20minha%20piscina." target="_blank" class="nav-cta">Orçamento grátis</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-circles">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🏊 Piscineiro Profissional — Limeira e Região</div>
+    <h1 class="hero-title">Sua piscina<br><span class="highlight">sempre cristalina</span></h1>
+    <p class="hero-desc">Limpeza, manutenção e tratamento completo da sua piscina. Água equilibrada, saudável e pronta para o lazer da sua família.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/5519988496807?text=Olá!%20Quero%20um%20orçamento%20para%20minha%20piscina." target="_blank" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <a href="#servicos" class="btn-secondary">Ver serviços →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Piscinas atendidas</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Anos de experiência</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Satisfação garantida</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider" style="background: var(--cinza-claro); margin-top: -2px;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 60" preserveAspectRatio="none" height="60">
+    <path fill="#064a7c" d="M0,30 C360,70 1080,-10 1440,30 L1440,0 L0,0 Z"/>
+  </svg>
+</div>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="section-header">
+    <div class="section-tag">O que fazemos</div>
+    <h2 class="section-title">Serviços Completos<br>para sua Piscina</h2>
+    <p class="section-desc">Do tratamento químico à manutenção de equipamentos — cuidamos de tudo para você curtir com segurança.</p>
+  </div>
+  <div class="servicos-grid">
+
+    <div class="servico-card">
+      <div class="servico-icon">🧹</div>
+      <h3>Limpeza Completa</h3>
+      <p>Aspiração do fundo, limpeza das bordas, escovas nas paredes, retirada de folhas e detritos. Piscina impecável a cada visita.</p>
+    </div>
+
+    <div class="servico-card">
+      <div class="servico-icon">🧪</div>
+      <h3>Tratamento Químico</h3>
+      <p>Análise e correção de pH, cloro, alcalinidade e dureza da água. Aplicação de algicida, clarificante e floculante conforme necessário.</p>
+    </div>
+
+    <div class="servico-card">
+      <div class="servico-icon">⚙️</div>
+      <h3>Manutenção de Filtros</h3>
+      <p>Retrolavagem, troca de areia e manutenção do filtro de poliéster. Filtragem eficiente garante água sempre limpa e saudável.</p>
+    </div>
+
+    <div class="servico-card">
+      <div class="servico-icon">🔧</div>
+      <h3>Manutenção de Motobomba</h3>
+      <p>Revisão, limpeza e manutenção preventiva do conjunto motor e bomba. Evite panes e prolongue a vida útil do equipamento.</p>
+    </div>
+
+    <div class="servico-card">
+      <div class="servico-icon">🚨</div>
+      <h3>Atendimento Emergencial</h3>
+      <p>Piscina verde? Água turva? Recuperamos sua piscina com rapidez. Transformamos água com algas em água cristalina.</p>
+    </div>
+
+    <div class="servico-card">
+      <div class="servico-icon">📅</div>
+      <h3>Manutenção Mensal</h3>
+      <p>Plano de visitas semanais ou quinzenais para manter sua piscina sempre equilibrada. Ideal para residências e condomínios.</p>
+    </div>
+
+    <div class="servico-card">
+      <div class="servico-icon">🏗️</div>
+      <h3>Reforma e Impermeabilização</h3>
+      <p>Correção de vazamentos, pintura de piscina, troca de revestimento e impermeabilização completa da estrutura.</p>
+    </div>
+
+    <div class="servico-card">
+      <div class="servico-icon">💡</div>
+      <h3>Instalação de Iluminação</h3>
+      <p>Instalação e manutenção de luminárias e refletores subaquáticos. Deixe sua piscina linda e segura durante a noite.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- POR QUÊ NÓS -->
+<section id="porque">
+  <div class="section-header">
+    <div class="section-tag">Nossos diferenciais</div>
+    <h2 class="section-title">Por que escolher<br>a AquaClean?</h2>
+    <p class="section-desc">Profissionalismo, pontualidade e cuidado em cada detalhe. Sua piscina merece o melhor atendimento.</p>
+  </div>
+  <div class="porque-grid">
+    <div class="porque-item">
+      <span class="icon">🎓</span>
+      <h4>Profissional Certificado</h4>
+      <p>Técnico treinado e capacitado para todos os tipos de piscina — alvenaria, fibra e vinil.</p>
+    </div>
+    <div class="porque-item">
+      <span class="icon">⚡</span>
+      <h4>Atendimento Rápido</h4>
+      <p>Respondemos pelo WhatsApp em minutos. Agendamento fácil e sem complicação.</p>
+    </div>
+    <div class="porque-item">
+      <span class="icon">🛡️</span>
+      <h4>Produtos de Qualidade</h4>
+      <p>Utilizamos apenas produtos homologados, seguros para a família e para o meio ambiente.</p>
+    </div>
+    <div class="porque-item">
+      <span class="icon">📋</span>
+      <h4>Relatório a cada visita</h4>
+      <p>Você recebe um relatório técnico com tudo que foi feito e as condições da sua água.</p>
+    </div>
+    <div class="porque-item">
+      <span class="icon">📍</span>
+      <h4>Atende Limeira e Região</h4>
+      <p>Cobrimos Limeira, Americana, Piracicaba, Rio Claro e regiões próximas.</p>
+    </div>
+    <div class="porque-item">
+      <span class="icon">💬</span>
+      <h4>Orçamento Gratuito</h4>
+      <p>Avaliação sem custo e proposta personalizada para o seu tipo de piscina.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como">
+  <div class="section-header">
+    <div class="section-tag">Passo a passo</div>
+    <h2 class="section-title">Como funciona<br>o nosso serviço?</h2>
+    <p class="section-desc">Simples, rápido e sem burocracia. Veja como é fácil ter sua piscina sempre pronta.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Entre em contato pelo WhatsApp</h4>
+        <p>Mande uma mensagem descrevendo sua piscina e o serviço que precisa. Respondemos rapidamente com todas as informações.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Receba um orçamento personalizado</h4>
+        <p>Sem taxa de visita! Elaboramos uma proposta sob medida para o tamanho e estado da sua piscina, com preço justo e transparente.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Agendamos a visita no melhor horário</h4>
+        <p>Escolha o dia e horário que for mais conveniente. Somos pontuais e respeitamos sua rotina.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Realizamos o serviço com qualidade</h4>
+        <p>Nossa equipe vai até você com todo o equipamento necessário. Ao final, entregamos um relatório técnico do serviço realizado.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Sua piscina pronta para usar! 🎉</h4>
+        <p>Aproveite uma água limpa, equilibrada e cristalina. E se precisar de manutenção regular, temos planos mensais especiais para você.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="section-header">
+    <div class="section-tag">O que dizem nossos clientes</div>
+    <h2 class="section-title">Clientes satisfeitos<br>falam por nós</h2>
+  </div>
+  <div class="depo-grid">
+
+    <div class="depo-card">
+      <div class="stars">★★★★★</div>
+      <p>"Minha piscina estava completamente verde. Em uma visita, ficou cristalina! Serviço impecável, rápido e com ótimo preço. Recomendo demais!"</p>
+      <div class="depo-autor">
+        <div class="depo-avatar">CR</div>
+        <div>
+          <div class="depo-nome">Carlos R.</div>
+          <div class="depo-local">Limeira — SP</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="depo-card">
+      <div class="stars">★★★★★</div>
+      <p>"Contrato o serviço mensalmente há mais de 2 anos. Muito pontual, profissional e a água da piscina está sempre perfeita. Minha família adora!"</p>
+      <div class="depo-autor">
+        <div class="depo-avatar">AP</div>
+        <div>
+          <div class="depo-nome">Ana Paula M.</div>
+          <div class="depo-local">Americana — SP</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="depo-card">
+      <div class="stars">★★★★★</div>
+      <p>"Estava com problema na bomba e o atendimento foi emergencial no mesmo dia. Profissionalismo acima do esperado, preço honesto. Muito obrigado!"</p>
+      <div class="depo-autor">
+        <div class="depo-avatar">RF</div>
+        <div>
+          <div class="depo-nome">Roberto F.</div>
+          <div class="depo-local">Rio Claro — SP</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="depo-card">
+      <div class="stars">★★★★★</div>
+      <p>"Excelente profissional! Sempre chega no horário, manda relatório pelo WhatsApp e nunca tive problema com a água da piscina desde que contratei."</p>
+      <div class="depo-autor">
+        <div class="depo-avatar">JS</div>
+        <div>
+          <div class="depo-nome">Juliana S.</div>
+          <div class="depo-local">Piracicaba — SP</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="depo-card">
+      <div class="stars">★★★★★</div>
+      <p>"Fiz a reforma completa da minha piscina com a AquaClean. Resultado incrível, prazo cumprido e qualidade acima do que eu esperava. Nota 10!"</p>
+      <div class="depo-autor">
+        <div class="depo-avatar">MO</div>
+        <div>
+          <div class="depo-nome">Marcos O.</div>
+          <div class="depo-local">Limeira — SP</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="depo-card">
+      <div class="stars">★★★★★</div>
+      <p>"Super recomendo! Atendimento via WhatsApp muito ágil, preço justo e a piscina do meu condomínio nunca ficou tão bem cuidada. Parabéns!"</p>
+      <div class="depo-autor">
+        <div class="depo-avatar">LB</div>
+        <div>
+          <div class="depo-nome">Luciana B.</div>
+          <div class="depo-local">Santa Bárbara — SP</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="contato">
+  <div class="section-tag">Fale conosco agora</div>
+  <h2 class="section-title">Pronto para ter uma<br>piscina perfeita?</h2>
+  <p class="section-desc">Entre em contato agora e receba seu orçamento grátis. Atendemos Limeira, Americana, Piracicaba, Rio Claro e toda a região.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/5519988496807?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20minha%20piscina." target="_blank" class="btn-whatsapp">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chamar no WhatsApp
+    </a>
+    <a href="tel:+5519988496807" class="btn-tel">
+      📞 (19) 98849-6807
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>AquaClean</strong> — Piscineiro Profissional &nbsp;|&nbsp; Limeira e Região — SP</p>
+  <p style="margin-top: 8px;">WhatsApp: <a href="https://wa.me/5519988496807" target="_blank">(19) 98849-6807</a> &nbsp;|&nbsp; Atendimento: Segunda a Sábado, 7h às 18h</p>
+  <p style="margin-top: 16px; opacity: 0.45;">© 2025 AquaClean. Todos os direitos reservados.</p>
+</footer>
+
+<!-- WhatsApp flutuante -->
+<a href="https://wa.me/5519988496807?text=Olá!%20Quero%20um%20orçamento%20para%20minha%20piscina." target="_blank" class="wpp-float" title="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>
